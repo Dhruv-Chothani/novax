@@ -1,0 +1,196 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-cyan: var(--neon-cyan);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Force dark theme — futuristic aesthetic */
+  --background: oklch(0.13 0.03 270);
+  --foreground: oklch(0.98 0.01 250);
+  --card: oklch(0.18 0.04 270 / 0.6);
+  --card-foreground: oklch(0.98 0.01 250);
+  --popover: oklch(0.16 0.04 270);
+  --popover-foreground: oklch(0.98 0.01 250);
+  --primary: oklch(0.7 0.22 265);
+  --primary-foreground: oklch(0.1 0.02 270);
+  --secondary: oklch(0.22 0.05 280);
+  --secondary-foreground: oklch(0.98 0.01 250);
+  --muted: oklch(0.22 0.04 270);
+  --muted-foreground: oklch(0.7 0.04 260);
+  --accent: oklch(0.65 0.25 290);
+  --accent-foreground: oklch(0.98 0.01 250);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0.01 250);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.7 0.22 265);
+
+  --neon-blue: oklch(0.72 0.2 250);
+  --neon-purple: oklch(0.7 0.25 300);
+  --neon-cyan: oklch(0.85 0.18 200);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.7 0.22 250), oklch(0.7 0.25 300));
+  --gradient-glow: radial-gradient(circle at 50% 50%, oklch(0.7 0.25 290 / 0.4), transparent 70%);
+  --gradient-hero: linear-gradient(180deg, oklch(0.13 0.03 270), oklch(0.1 0.04 285));
+  --shadow-glow: 0 0 40px oklch(0.7 0.25 290 / 0.4);
+  --shadow-glow-blue: 0 0 60px oklch(0.7 0.22 250 / 0.5);
+  --shadow-elegant: 0 20px 60px -20px oklch(0.5 0.25 290 / 0.5);
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--gradient-hero);
+    color: var(--color-foreground);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: oklch(0.7 0.22 265 / 0.3);
+    color: var(--color-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.13 0.03 270);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, oklch(0.7 0.22 250), oklch(0.7 0.25 300));
+    border-radius: 999px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: oklch(0.18 0.04 270 / 0.4);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid oklch(1 0 0 / 0.1);
+  }
+  .glass-strong {
+    background: oklch(0.16 0.04 275 / 0.7);
+    backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid oklch(1 0 0 / 0.12);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.95 0.05 240), oklch(0.75 0.22 290), oklch(0.85 0.18 200));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-neon {
+    background: linear-gradient(135deg, oklch(0.85 0.18 200), oklch(0.7 0.25 300));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  .glow-blue {
+    box-shadow: var(--shadow-glow-blue);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .border-gradient {
+    position: relative;
+  }
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, oklch(0.7 0.22 250 / 0.6), oklch(0.7 0.25 300 / 0.6), transparent);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(1 0 0 / 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.7 0.25 290 / 0.3); }
+  50% { box-shadow: 0 0 60px oklch(0.7 0.25 290 / 0.7); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
