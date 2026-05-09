@@ -1,0 +1,6 @@
+{
+  "buildCommand": "bun run build",
+  "outputDirectory": ".vercel/output",
+  "framework": "other",
+  "installCommand": "bun install"
+}
